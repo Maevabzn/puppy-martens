@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Puppy Martens – Harnais cuir pour chiens</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-alt: #111111;
+      --text: #f5f5f5;
+      --muted: #b3b3b3;
+      --accent: #f5c400; /* rappel couture jaune Doc Martens */
+      --accent-dark: #d0a700;
+      --border: #2a2a2a;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #151515 0, #050505 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header / NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 5, 5, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 22px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-menu a {
+      position: relative;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--text);
+    }
+
+    .nav-menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-menu a:hover::after,
+    .nav-menu a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-pill {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-pill span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .badge-cart {
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #111;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .nav-burger {
+      display: none;
+      width: 24px;
+      height: 18px;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .nav-burger span {
+      display: block;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+    }
+
+    /* HERO */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 80px 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      margin-top: 26px;
+      margin-bottom: 70px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 3vw, 3rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 12px 24px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.76rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 30px;
+      background: radial-gradient(circle at top, #1a1a1a 0, #050505 55%);
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 24px;
+      border: 1px dashed rgba(245, 196, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-product-name {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+
+    .hero-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .hero-price-main {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-price-detail {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-image-wrap {
+      margin: 16px auto 8px;
+      max-width: 260px;
+      filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.9));
+    }
+
+    .hero-highlights {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 8px;
+      gap: 12px;
+    }
+
+    .hero-highlight-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      margin-bottom: 2px;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 70px;
+    }
+
+    section h2 {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    /* PRODUIT */
+    .product-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 34px;
+      align-items: flex-start;
+    }
+
+    .product-gallery {
+      border-radius: var(--radius);
+      background: var(--bg-alt);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .product-gallery-main {
+      border-radius: 22px;
+      background: radial-gradient(circle at top, #222 0, #050505 55%);
+      padding: 26px;
+    }
+
+    .product-gallery-main img {
+      margin: 0 auto;
+      max-width: 340px;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9));
+    }
+
+    .product-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-meta-pill {
+      border-radius: 999px;
+      border: 1px dashed var(--accent);
+      padding: 6px 10px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .product-info {
+      padding: 18px 0;
+    }
+
+    .product-title {
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+    }
+
+    .product-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .product-price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .product-price-line span:first-child {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .product-price-line span:last-child {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-form {
+      background: rgba(17, 17, 17, 0.85);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px 18px 18px;
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .size-option {
+      min-width: 58px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #0c0c0c;
+      color: var(--muted);
+    }
+
+    .size-option.selected {
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 0 0 1px rgba(245, 196, 0, 0.45);
+    }
+
+    .size-help {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .product-cta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .product-cta-row .btn-primary {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .product-cta-row .btn-secondary {
+      padding-inline: 14px;
+    }
+
+    .product-icons {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+
+    .product-icons span::before {
+      content: "●";
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .product-details-list {
+      list-style: none;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .product-details-list li {
+      margin-bottom: 6px;
+    }
+
+    /* COLLECTION CHIENS */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      background: var(--bg-alt);
+      padding: 16px 16px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* STORY / FOOTER */
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .story-block {
+      border-radius: var(--radius);
+      background: var(--bg-alt);
+      padding: 18px 18px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .story-block h3 {
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 8px;
+    }
+
+    .story-block p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px 36px;
+      background: #050505;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 26px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-title {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #111;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
+    .newsletter-form button {
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      font-size: 0.76rem;
+      color: #555;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* CART MODAL */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+    }
+
+    .cart-modal {
+      background: #101010;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cart-header h3 {
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .cart-close {
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .cart-body {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      margin: 10px 0 14px;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cart-actions .btn-primary {
+      flex: 1;
+      justify-content: center;
+    }
+.hero-slider {
+  position: relative;
+  width: 100%;
+}
+
+.hero-slide {
+  display: none;
+}
+
+.hero-slide.active {
+  display: block;
+}
+
+.hero-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-dot.active {
+  background: var(--accent);
+}
+
+    @media (max-width: 900px) {
+      .hero,
+      .product-grid,
+      .story,
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        margin-top: 18px;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 54px;
+        background: #050505;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 20px 14px;
+        flex-direction: column;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .cards-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- CART MODAL -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-modal">
+      <div class="cart-header">
+        <h3>Panier</h3>
+        <span class="cart-close" id="cartClose">&times;</span>
+      </div>
+      <div class="cart-body">
+        1× Harnais <strong>Puppy Martens Original</strong> a été ajouté à votre
+        panier.
+        <div class="cart-summary">
+          <span>Total estimé</span>
+          <span><strong>89,00 €</strong> TTC</span>
+        </div>
+        <p style="font-size: 0.78rem">
+          Livraison offerte dès 70 € – retour possible sous 30 jours.
+        </p>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-secondary" id="keepShopping">
+          Continuer mes achats
+        </button>
+        <button class="btn-primary">
+          Passer au paiement
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-mark">PM</div>
+        <span>Puppy Martens</span>
+      </div>
+
+      <div class="nav-burger" id="navBurger" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="#nouveautes" class="active">Nouveautés</a>
+        <a href="#harnais">Harnais</a>
+        <a href="#chiens">Chiens</a>
+        <a href="#entretien">Entretien</a>
+        <a href="#story">À propos</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="nav-pill">
+          <span>Compte</span>
+        </div>
+        <div class="nav-pill" id="openCartFromNav">
+          <span>Panier</span>
+          <div class="badge-cart" id="cartCount">0</div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="nouveautes" class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Nouvelle Collection • AW25</span>
+        </div>
+
+        <h1 class="hero-title">
+          Harnais <span>Puppy Martens</span><br />Original Leather
+        </h1>
+
+        <p class="hero-subtitle">
+          L’attitude Dr. Martens adaptée aux chiens. Un harnais en cuir grainé,
+          coutures jaunes contrastées et confort maximal pour les longues
+          promenades urbaines.
+        </p>
+
+        <div class="hero-meta">
+          <span><strong>Cuir premium</strong> pleine fleur</span>
+          <span><strong>Doublure</strong> anti-frottement</span>
+          <span><strong>Tailles</strong> XS–L</span>
+        </div>
+
+        <div class="hero-cta">
+          <button class="btn-primary" id="heroBuy">
+            Ajouter au panier
+            <span>89,00 €</span>
+          </button>
+          <button class="btn-secondary" onclick="document.querySelector('#harnais').scrollIntoView({behavior:'smooth'})">
+            Voir les détails
+          </button>
+        </div>
+        <p class="hero-note">
+          Concept indépendant inspiré de l’univers Doc Martens – non affilié à
+          la marque officielle.
+        </p>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-card">
+          <div class="hero-tag">Puppy Martens™</div>
+          <div class="hero-product-name">Original Harness</div>
+          <div class="hero-price">
+            <span class="hero-price-main">89,00 €</span>
+            <span class="hero-price-detail">Noir / surpiqûres jaunes</span>
+          </div>
+          <div class="hero-image-wrap">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active">
+      <img
+        src="Puppymartens.png"
+        alt="Harnais Puppy Martens noir avec surpiqûres jaunes"
+      />
+    </div>
+    <div class="hero-slide">
+      <img
+        src="puppy-martens-street.png"
+        alt="Chien portant le harnais Puppy Martens en ville"
+      />
+    </div>
+  </div>
+
+  <div class="hero-slider-dots" id="heroSliderDots">
+    <button class="hero-dot active" data-slide="0"></button>
+    <button class="hero-dot" data-slide="1"></button>
+  </div>
+</div>
+
+          <div class="hero-highlights">
+            <div>
+              <div class="hero-highlight-label">Confort</div>
+              <div>Empiècements rembourrés</div>
+            </div>
+            <div>
+              <div class="hero-highlight-label">Style</div>
+              <div>Coutures jaunes iconiques</div>
+            </div>
+            <div>
+              <div class="hero-highlight-label">Usage</div>
+              <div>Promenades &amp; city walks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUIT -->
+    <section id="harnais">
+      <h2>Harnais Puppy Martens Original</h2>
+      <p class="section-intro">
+        Inspiré des boots les plus iconiques, le harnais Puppy Martens reprend
+        le cuir noir texturé et les surpiqûres jaunes tout en respectant
+        l’anatomie du chien. Résultat&nbsp;: un look rock et une tenue
+        parfaitement sécurisée.
+      </p>
+
+      <div class="product-grid">
+        <div class="product-gallery">
+          <div class="product-gallery-main">
+            <img
+              src="Puppymartens.png"
+              alt="Harnais Puppy Martens noir sur fond sombre"
+            />
+          </div>
+          <div class="product-thumbs">
+            <span class="product-meta-pill">Coutures jaunes signature</span>
+            <span style="font-size: 0.78rem"
+              >Boucles métal noir mat • 2 points d’attache</span
+            >
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="product-title">Puppy Martens Original – Noir</div>
+          <div class="product-sub">
+            Harnais pour chien en cuir grainé, doublé d’une mousse douce et
+            respirante. Design en X pour répartir la pression sur le poitrail et
+            libérer la trachée.
+          </div>
+
+          <div class="product-price-line">
+            <span>89,00 €</span>
+            <span>Taxes incluses – livraison offerte dès 70 €</span>
+          </div>
+
+          <div class="product-form">
+            <div class="field-label">Taille</div>
+            <div class="size-grid" id="sizeGrid">
+              <button class="size-option selected" data-size="XS">XS</button>
+              <button class="size-option" data-size="S">S</button>
+              <button class="size-option" data-size="M">M</button>
+              <button class="size-option" data-size="L">L</button>
+            </div>
+            <div class="size-help">
+              Choisissez la taille en fonction du tour de poitrail de votre
+              chien. Guide des tailles disponible sur demande.
+            </div>
+
+            <div class="product-cta-row">
+              <button class="btn-primary" id="productBuy">
+                Ajouter au panier
+              </button>
+              <button class="btn-secondary">
+                Enregistrer dans ma wishlist
+              </button>
+            </div>
+
+            <div class="product-icons">
+              <span>Livraison 48–72h</span>
+              <span>Retour sous 30 jours</span>
+              <span>Cuir issu de tanneries auditées</span>
+            </div>
+          </div>
+
+          <ul class="product-details-list">
+            <li>• Cuir grainé noir, structure semi-rigide pour garder la forme.</li>
+            <li>• Surpiqûres jaunes contrastées rappelant les boots Doc Martens.</li>
+            <li>• Boucles réglables pour adapter le harnais à la morphologie.</li>
+            <li>• Anneau dorsal pour la laisse + boucle frontale pour l’éducation.</li>
+            <li>• Intérieur lisse pour limiter les frottements sous les aisselles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION CHIENS -->
+    <section id="chiens">
+      <h2>Pensé pour chaque chien</h2>
+      <p class="section-intro">
+        Le menu s’inspire de la navigation Dr. Martens&nbsp;: vous retrouvez les
+        logiques “Nouveautés / Accessoires / Entretien”, mais adaptées à
+        l’univers canin. Idéal pour décliner la gamme Puppy Martens si tu
+        ajoutes des colliers, laisses ou manteaux plus tard.
+      </p>
+
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-label">Urban Dogs</div>
+          <div class="card-title">City Walks</div>
+          <p>
+            Pour les chiens qui arpentent les pavés, les terrasses et les
+            parcs. Le harnais reste stable sans gêner la marche.
+          </p>
+          <p><strong>Tailles :</strong> XS à L – du chiot au molosse urbain.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Accessoires</div>
+          <div class="card-title">Colliers &amp; laisses</div>
+          <p>
+            À intégrer plus tard&nbsp;: colliers assortis, laisses en cuir
+            noir, mousquetons métal noir mat, toujours avec couture jaune.
+          </p>
+          <p><strong>Section menu :</strong> Accessoires &amp; Sets.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Looks</div>
+          <div class="card-title">Doc &amp; Dog</div>
+          <p>
+            Une future rubrique éditoriale “Idées de looks” à la manière de Doc
+            Martens&nbsp;: maître + chien, boots &amp; harnais coordonnés.
+          </p>
+          <p><strong>Objectif :</strong> inspiration &amp; storytelling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTRETIEN -->
+    <section id="entretien">
+      <h2>Entretien &amp; durabilité</h2>
+      <p class="section-intro">
+        Comme pour les boots, le cuir Puppy Martens se patine avec le temps. Un
+        mini-guide d’entretien peut être décliné en articles ou vidéos, à la
+        manière des “Care Guides” de Dr. Martens.
+      </p>
+
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-label">Care Guide</div>
+          <div class="card-title">Nettoyage</div>
+          <p>
+            Essuyer le cuir avec un chiffon humide, laisser sécher à l’air
+            libre. Éviter les produits agressifs destinés aux chaussures
+            humaines.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Care Guide</div>
+          <div class="card-title">Nourrir le cuir</div>
+          <p>
+            Appliquer une crème neutre ou un baume spécifique cuir, en fine
+            couche, 2 à 3 fois par an.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Care Guide</div>
+          <div class="card-title">Sécurité &amp; confort</div>
+          <p>
+            Vérifier régulièrement les coutures, les boucles et l’ajustement.
+            Laisser deux doigts d’espace entre le harnais et le poitrail.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="story">
+      <h2>À propos de Puppy Martens</h2>
+
+      <div class="story">
+        <div class="story-block">
+          <h3>Notre inspiration</h3>
+          <p>
+            Puppy Martens est né d’un constat simple&nbsp;: les maîtres qui
+            aiment leurs Doc Martens veulent souvent que leur chien ait la même
+            énergie. Plutôt qu’un simple accessoire, le harnais devient une
+            pièce de style, fabriquée avec le même soin qu’une belle paire de
+            boots.
+          </p>
+        </div>
+        <div class="story-block">
+          <h3>Menu &amp; expérience</h3>
+          <p>
+            Le site reprend les codes de navigation de Dr. Martens (Nouveautés,
+            Accessoires, Entretien, Stories) tout en les adaptant au chien.
+            L’objectif&nbsp;: offrir une expérience familière aux fans de Docs,
+            mais centrée sur l’univers Puppy Martens.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">Newsletter Puppy Martens</div>
+        <p>
+          Inscris-toi pour recevoir les prochaines drops, nouvelles tailles et
+          collaborations pour chiens.
+        </p>
+        <form
+          class="newsletter-form"
+          onsubmit="event.preventDefault(); alert('Merci !');"
+        >
+          <input type="email" placeholder="Votre e-mail" required />
+          <button type="submit">S'inscrire</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="footer-title">Boutique</div>
+        <div class="footer-links">
+          <a href="#nouveautes">Nouveautés</a>
+          <a href="#harnais">Harnais Original</a>
+          <a href="#chiens">Accessoires (bientôt)</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Infos</div>
+        <div class="footer-links">
+          <a href="#entretien">Guide d’entretien</a>
+          <a href="#story">Concept</a>
+          <span>Contact : hello@puppymartens.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Puppy Martens – Concept indépendant inspiré de Dr. Martens.</span>
+      <span>Maquette web – tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Burger menu
+    const burger = document.getElementById("navBurger");
+    const navMenu = document.getElementById("navMenu");
+
+    burger.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    // Size selection
+    const sizeGrid = document.getElementById("sizeGrid");
+    let selectedSize = "XS";
+    sizeGrid.addEventListener("click", (e) => {
+      if (e.target.classList.contains("size-option")) {
+        document
+          .querySelectorAll(".size-option")
+          .forEach((btn) => btn.classList.remove("selected"));
+        e.target.classList.add("selected");
+        selectedSize = e.target.dataset.size;
+      }
+    });
+
+    // Cart logic (front uniquement)
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartCount = document.getElementById("cartCount");
+    const cartClose = document.getElementById("cartClose");
+    const keepShopping = document.getElementById("keepShopping");
+    const heroBuy = document.getElementById("heroBuy");
+    const productBuy = document.getElementById("productBuy");
+    const openCartFromNav = document.getElementById("openCartFromNav");
+
+    let cartItems = 0;
+
+    function openCart() {
+      cartOverlay.style.display = "flex";
+    }
+
+    function closeCart() {
+      cartOverlay.style.display = "none";
+    }
+
+    function addToCart() {
+      cartItems += 1;
+      cartCount.textContent = cartItems;
+      openCart();
+    }
+
+    heroBuy.addEventListener("click", addToCart);
+    productBuy.addEventListener("click", addToCart);
+    openCartFromNav.addEventListener("click", openCart);
+    cartClose.addEventListener("click", closeCart);
+    keepShopping.addEventListener("click", closeCart);
+
+    cartOverlay.addEventListener("click", (e) => {
+      if (e.target === cartOverlay) closeCart();
+    });
+        // HERO slider
+    const heroSlider = document.getElementById("heroSlider");
+    const heroSlides = heroSlider.querySelectorAll(".hero-slide");
+    const heroDots = document.querySelectorAll(".hero-dot");
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const index = parseInt(dot.dataset.slide, 10);
+
+        heroSlides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === index);
+        });
+
+        heroDots.forEach((d, i) => {
+          d.classList.toggle("active", i === index);
+        });
+      });
+    });
+
+  </script>
+</body>
+</html>
